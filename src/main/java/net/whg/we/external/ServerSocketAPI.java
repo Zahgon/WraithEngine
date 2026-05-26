@@ -5,47 +5,32 @@ import java.net.ServerSocket;
 import net.whg.we.net.IServerSocket;
 import net.whg.we.net.ISocket;
 
-public class ServerSocketAPI implements IServerSocket
-{
+public class ServerSocketAPI implements IServerSocket {
+
     private ServerSocket socket;
 
     @Override
-    public void close() throws IOException
-    {
-        if (!isClosed())
-            socket.close();
+    public void close() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void start(int port) throws IOException
-    {
-        if (!isClosed())
-            throw new IOException("Server already open!");
-
-        socket = new ServerSocket(port);
+    public void start(int port) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ISocket waitForClient() throws IOException
-    {
-        if (isClosed())
-            throw new IOException("Server socket not open!");
-
-        return new SocketAPI(socket.accept());
+    public ISocket waitForClient() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean isClosed()
-    {
-        return socket == null || socket.isClosed();
+    public boolean isClosed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int getLocalPort()
-    {
-        if (isClosed())
-            throw new IllegalStateException();
-
-        return socket.getLocalPort();
+    public int getLocalPort() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

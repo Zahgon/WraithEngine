@@ -5,88 +5,75 @@ package net.whg.we.window;
  * information about the state of the game screen, as well as modify the screen
  * in certain ways. Each screen is bound to a single window.
  */
-public class Screen extends WindowReceiver
-{
+public class Screen extends WindowReceiver {
+
     /**
      * A private listener class which received events from the window to store
      * within the screen object.
      */
-    private class ScreenListener extends IWindowAdapter
-    {
+    private class ScreenListener extends IWindowAdapter {
+
         @Override
-        public void onWindowResized(IWindow window, int width, int height)
-        {
-            Screen.this.width = width;
-            Screen.this.height = height;
+        public void onWindowResized(IWindow window, int width, int height) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void onWindowUpdated(IWindow window)
-        {
-            WindowSettings settings = window.getProperties();
-            Screen.this.width = settings.getWidth();
-            Screen.this.height = settings.getHeight();
+        public void onWindowUpdated(IWindow window) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private int width;
+
     private int height;
 
     /**
      * Creates a new screen object and binds to the given window.
-     * 
+     *
      * @param window
      *     - The window to bind to.
      */
-    public Screen(IWindow window)
-    {
+    public Screen(IWindow window) {
         var listener = new ScreenListener();
         listenTo(window, listener);
-
         listener.onWindowUpdated(window);
     }
 
     /**
      * Gets the current width of the window.
-     * 
+     *
      * @return The width.
      */
-    public int getWidth()
-    {
-        checkDisposed();
-        return width;
+    public int getWidth() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the current height of the window.
-     * 
+     *
      * @return The height.
      */
-    public int getHeight()
-    {
-        checkDisposed();
-        return height;
+    public int getHeight() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the current aspect of the window.
-     * 
+     *
      * @return The aspect ratio.
      */
-    public float getAspect()
-    {
-        checkDisposed();
-        return (float) width / height;
+    public float getAspect() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Checks if this screen is currently disposed or not.
-     * 
+     *
      * @throws IllegalStateException
      *     If this screen is disposed.
      */
-    private void checkDisposed()
-    {
+    private void checkDisposed() {
         if (isDisposed())
             throw new IllegalStateException("Screen already disposed!");
     }

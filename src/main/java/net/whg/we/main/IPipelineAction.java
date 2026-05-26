@@ -13,20 +13,21 @@ package net.whg.we.main;
  * actions to ensure pipeline actions occur in the desired order. Default
  * priorities are defined in the {@link PipelineConstants}.
  */
-public interface IPipelineAction extends ILoopAction
-{
+public interface IPipelineAction extends ILoopAction {
+
     /**
      * This event is called each time a new behavior is added to the scene in some
      * way. This could be triggered by a game object being initialized, or by a new
      * behavior being attached to an existing game object. This event is also
      * triggered when a game object switches to the scene this pipeline action
      * exists within.
-     * 
+     *
      * @param behavior
      *     - The behavior.
      */
-    default void enableBehavior(AbstractBehavior behavior)
-    {}
+    default void enableBehavior(AbstractBehavior behavior) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * This event is called each time a behavior is removed from the scene in some
@@ -34,32 +35,35 @@ public interface IPipelineAction extends ILoopAction
      * behavior being removed to an existing game object. This event is also
      * triggered when a game object switches from the scene this pipeline action
      * exists within.
-     * 
+     *
      * @param behavior
      *     - The behavior.
      */
-    default void disableBehavior(AbstractBehavior behavior)
-    {}
+    default void disableBehavior(AbstractBehavior behavior) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * This event is called each time a game object is added to the scene. This
      * event is also triggered when a game object switches to the scene this
      * pipeline action exists within.
-     * 
+     *
      * @param gameObject
      *     = The game object which was added to the scene.
      */
-    default void enableGameObject(GameObject gameObject)
-    {}
+    default void enableGameObject(GameObject gameObject) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     /**
      * This event is called each time a game object is removed from the scene. This
      * event is also triggered when a game object switches from the scene this
      * pipeline action exists within.
-     * 
+     *
      * @param gameObject
      *     = The game object which was removed to the scene.
      */
-    default void disableGameObject(GameObject gameObject)
-    {}
+    default void disableGameObject(GameObject gameObject) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

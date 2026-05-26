@@ -8,12 +8,10 @@ import java.util.Arrays;
  *
  * @author TheDudeFromCI
  */
-public class ShaderAttributes
-{
-    private static void indexOutOfBounds(int size, int index)
-    {
-        throw new ArrayIndexOutOfBoundsException(
-                String.format("Index out of bounds! Size: %d, Actual: %d", size, index));
+public class ShaderAttributes {
+
+    private static void indexOutOfBounds(int size, int index) {
+        throw new ArrayIndexOutOfBoundsException(String.format("Index out of bounds! Size: %d, Actual: %d", size, index));
     }
 
     /**
@@ -23,25 +21,15 @@ public class ShaderAttributes
      * <p>
      * Additional attributes, after the first, can also be created by using the
      * format <code>attribute + id</code>, where id is the index of the uv coords.
-     * 
+     *
      * @param attribute
      *     - The attribute name.
      * @param index
      *     - The index of the attribute.
      * @return The new attribute name for the given index.
      */
-    public static String getIndexedAttribute(String attribute, int index)
-    {
-        if (index < 1)
-            throw new IllegalArgumentException("Index must be at least 1!");
-
-        if (attribute == null)
-            throw new IllegalArgumentException("Attribute cannot be null!");
-
-        if (index == 1)
-            return attribute;
-
-        return attribute + index;
+    public static String getIndexedAttribute(String attribute, int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -87,16 +75,18 @@ public class ShaderAttributes
     public static final String ATTRIB_BITANGENT = "bitangent";
 
     private String[] attribNames;
+
     private int[] attribSizes;
+
     private int count;
+
     private int vertexSize;
 
     /**
      * Creates a new, empty, shader attrbutes object. This uses the initial internal
      * buffer size of 4. Buffers are resized as needed.
      */
-    public ShaderAttributes()
-    {
+    public ShaderAttributes() {
         this(4);
     }
 
@@ -107,8 +97,7 @@ public class ShaderAttributes
      *     - The initial size of the internal arrays. This is automatically resized
      *     as needed.
      */
-    public ShaderAttributes(int bufferSize)
-    {
+    public ShaderAttributes(int bufferSize) {
         attribNames = new String[bufferSize];
         attribSizes = new int[bufferSize];
     }
@@ -118,9 +107,8 @@ public class ShaderAttributes
      *
      * @return The number of attributes.
      */
-    public int getCount()
-    {
-        return count;
+    public int getCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,9 +117,8 @@ public class ShaderAttributes
      *
      * @return The size of each vertex.
      */
-    public int getVertexSize()
-    {
-        return vertexSize;
+    public int getVertexSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -141,12 +128,8 @@ public class ShaderAttributes
      *     - The index of the attribute.
      * @return The name of the attribute.
      */
-    public String getAttributeName(int index)
-    {
-        if (index < 0 || index >= count)
-            indexOutOfBounds(count, index);
-
-        return attribNames[index];
+    public String getAttributeName(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -156,12 +139,8 @@ public class ShaderAttributes
      *     - The index of the attribute.
      * @return The size of the attribute.
      */
-    public int getAttributeSize(int index)
-    {
-        if (index < 0 || index >= count)
-            indexOutOfBounds(count, index);
-
-        return attribSizes[index];
+    public int getAttributeSize(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -175,33 +154,8 @@ public class ShaderAttributes
      *     - The size of the new attribute. This must be a value between 1 and 4,
      *     inclusive.
      */
-    public void addAttribute(String name, int size)
-    {
-        if (size <= 0)
-            throw new IllegalArgumentException("Attribute sizes must be a positive integer!");
-        if (size > 4)
-            throw new IllegalArgumentException("Attribute sizes must 4 or lower!");
-
-        if (count + 1 >= attribNames.length)
-        {
-            String[] newNames = new String[attribNames.length + 4];
-            int[] newSizes = new int[newNames.length];
-
-            for (int i = 0; i < attribNames.length; i++)
-            {
-                newNames[i] = attribNames[i];
-                newSizes[i] = attribSizes[i];
-            }
-
-            attribNames = newNames;
-            attribSizes = newSizes;
-        }
-
-        attribNames[count] = name;
-        attribSizes[count] = size;
-
-        count++;
-        vertexSize += size;
+    public void addAttribute(String name, int size) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -211,19 +165,8 @@ public class ShaderAttributes
      * @param index
      *     - The index of the attribute to remove.
      */
-    public void removeAttribute(int index)
-    {
-        if (index < 0 || index >= count)
-            indexOutOfBounds(count, index);
-
-        vertexSize -= attribSizes[index];
-        for (int i = index; i < count; i++)
-        {
-            attribNames[i] = attribNames[i + 1];
-            attribSizes[i] = attribSizes[i + 1];
-        }
-
-        count--;
+    public void removeAttribute(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -232,9 +175,8 @@ public class ShaderAttributes
      * @return The size of each vertice in bytes.
      * @see ShaderAttributes#getVertexSize()
      */
-    public int getVertexByteSize()
-    {
-        return getVertexSize() * 4;
+    public int getVertexByteSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,13 +188,8 @@ public class ShaderAttributes
      *     - The name of the attribute.
      * @return The size of the attribute, or -1 if the attribute could not be found.
      */
-    public int getSizeOf(String attrib)
-    {
-        int index = indexOf(attrib);
-        if (index == -1)
-            return -1;
-
-        return attribSizes[index];
+    public int getSizeOf(String attrib) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -264,12 +201,8 @@ public class ShaderAttributes
      * @return The index of the attribute, or -1 if the attribute could not be
      *     found.
      */
-    public int indexOf(String attrib)
-    {
-        for (int i = 0; i < count; i++)
-            if (attribNames[i].equals(attrib))
-                return i;
-        return -1;
+    public int indexOf(String attrib) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -282,13 +215,8 @@ public class ShaderAttributes
      * @return The position within the vertex of this attribute, or -1 if the
      *     attribute could not be found.
      */
-    public int getPositionInVertex(String attribute)
-    {
-        int index = indexOf(attribute);
-        if (index == -1)
-            return -1;
-
-        return getPositionInVertex(index);
+    public int getPositionInVertex(String attribute) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -299,59 +227,22 @@ public class ShaderAttributes
      *     - The index of the attribute.
      * @return The position within the vertex of this attribute.
      */
-    public int getPositionInVertex(int index)
-    {
-        if (index < 0 || index >= count)
-            indexOutOfBounds(count, index);
-
-        int t = 0;
-        for (int i = 0; i < index; i++)
-            t += attribSizes[i];
-        return t;
+    public int getPositionInVertex(int index) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int hashCode()
-    {
-        final int prime = 5647;
-
-        int value = 1;
-        value = value * prime + Arrays.hashCode(attribNames);
-        value = value * prime + Arrays.hashCode(attribSizes);
-        return value;
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean equals(Object obj)
-    {
-        if (obj == null)
-            return false;
-
-        if (getClass() != obj.getClass())
-            return false;
-
-        ShaderAttributes o = (ShaderAttributes) obj;
-        return count == o.count && Arrays.equals(attribSizes, o.attribSizes)
-                && Arrays.equals(attribNames, o.attribNames);
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public String toString()
-    {
-        StringBuilder sb = new StringBuilder();
-        sb.append("ShaderAttributes {");
-
-        for (int i = 0; i < count; i++)
-        {
-            if (i > 0)
-                sb.append(", ");
-
-            sb.append(attribNames[i]);
-            sb.append('=');
-            sb.append(attribSizes[i]);
-        }
-
-        sb.append('}');
-        return sb.toString();
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

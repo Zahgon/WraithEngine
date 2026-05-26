@@ -11,25 +11,20 @@ import net.whg.we.net.IPacketSender;
  * Used to build packets based on a given input stream using a set of registered
  * packet initializers.
  */
-public class PacketFactory
-{
+public class PacketFactory {
+
     private final List<IPacketInitializer<?>> initializers = Collections.synchronizedList(new ArrayList<>());
 
     /**
      * Initializes a new packet initializer.
-     * 
+     *
      * @param initializer
      *     - The initializer to register.
      * @throws IllegalArgumentException
      *     If an initializer for the given packet ID is already registered.
      */
-    public void register(IPacketInitializer<?> initializer)
-    {
-        long id = initializer.getPacketID();
-        if (getInitializer(id) != null)
-            throw new IllegalArgumentException("An initializer for the given packet ID is already registered!");
-
-        initializers.add(initializer);
+    public void register(IPacketInitializer<?> initializer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -41,31 +36,21 @@ public class PacketFactory
      * @throws IOException
      *     If an error occurs while reading from the input stream.
      */
-    public IBinaryPacket getPacket(DataInput input, IPacketSender sender) throws IOException
-    {
-        var id = input.readLong();
-        var initializer = getInitializer(id);
-
-        if (initializer == null)
-            throw new IOException("Unknown packet ID '" + id + "'!");
-
-        return initializer.loadPacket(input, sender);
+    public IBinaryPacket getPacket(DataInput input, IPacketSender sender) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the given packet initializer for the given packet ID.
-     * 
+     *
      * @param id
      *     - The packet ID.
      * @return The packet initializer, or null if there is no initializer for the
      *     given packet ID.
      */
-    private IPacketInitializer<?> getInitializer(long id)
-    {
-        for (var initializer : initializers)
-            if (initializer.getPacketID() == id)
-                return initializer;
-
+    private IPacketInitializer<?> getInitializer(long id) {
+        for (var initializer : initializers) if (initializer.getPacketID() == id)
+            return initializer;
         return null;
     }
 }

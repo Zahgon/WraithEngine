@@ -10,71 +10,63 @@ import net.whg.we.util.IDisposable;
  * The window binding can be removed by disposing this object. This object will
  * also automatially be disposed after stopping the game loop.
  */
-public class WindowCloseHandler implements IDisposable
-{
+public class WindowCloseHandler implements IDisposable {
+
     /**
      * Creates a new window close handler. This will automatically bind the listener
      * to the window.
-     * 
+     *
      * @param window
      *     - The window to bind to.
      * @param gameLoop
      *     - The game loop to stop when the window requests to close.
      * @return A reference to the newly created window close handler.
      */
-    public static WindowCloseHandler bindToWindow(IWindow window, GameLoop gameLoop)
-    {
-        return new WindowCloseHandler(window, gameLoop);
+    public static WindowCloseHandler bindToWindow(IWindow window, GameLoop gameLoop) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * A simple listener which listens for a window close request.
      */
-    private class WindowCloseListener extends IWindowAdapter
-    {
+    private class WindowCloseListener extends IWindowAdapter {
+
         @Override
-        public void onWindowRequestClose(IWindow window)
-        {
-            gameLoop.stop();
-            dispose();
+        public void onWindowRequestClose(IWindow window) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private final WindowCloseListener listener = new WindowCloseListener();
+
     private final IWindow window;
+
     private final GameLoop gameLoop;
+
     private boolean disposed;
 
     /**
      * Creates a new window close handler. This constructor handles the window
      * binding automatically.
-     * 
+     *
      * @param window
      *     - The window to bind to.
      * @param gameLoop
      *     - The game loop to stop when the window requests to close.
      */
-    private WindowCloseHandler(IWindow window, GameLoop gameLoop)
-    {
+    private WindowCloseHandler(IWindow window, GameLoop gameLoop) {
         this.window = window;
         this.gameLoop = gameLoop;
-
         window.addWindowListener(listener);
     }
 
     @Override
-    public void dispose()
-    {
-        if (isDisposed())
-            return;
-
-        disposed = true;
-        window.removeWindowListener(listener);
+    public void dispose() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean isDisposed()
-    {
-        return disposed;
+    public boolean isDisposed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

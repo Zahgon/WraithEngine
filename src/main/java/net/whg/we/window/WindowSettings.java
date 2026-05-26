@@ -6,14 +6,20 @@ package net.whg.we.window;
  * an existing window. The window settings object contains a set of properties
  * which are common among windows handlers.
  */
-public class WindowSettings
-{
+public class WindowSettings {
+
     private String title = "Untitled";
+
     private int width = 800;
+
     private int height = 600;
+
     private boolean fullscreen = false;
+
     private boolean vsync = false;
+
     private boolean resizable = false;
+
     private int samples = 1;
 
     /**
@@ -29,285 +35,208 @@ public class WindowSettings
      * <li>Samples-Per-Pixel: 1</li>
      * </ul>
      */
-    public WindowSettings()
-    {}
+    public WindowSettings() {
+    }
 
     /**
      * Creates a new window settings container with the properties copied from
      * another object. Useful for cloning a window settings object.
-     * 
+     *
      * @param toClone
      *     - The object to uuse the properties from.
      */
-    public WindowSettings(WindowSettings toClone)
-    {
+    public WindowSettings(WindowSettings toClone) {
         set(toClone);
     }
 
     /**
      * Gets the title property of this window settings container.
-     * 
+     *
      * @return The title.
      */
-    public String getTitle()
-    {
-        return title;
+    public String getTitle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the title property of this window settings container.
      * <p>
      * The default value is "Untitled".
-     * 
+     *
      * @param title
      *     - The new title.
      * @throws IllegalArgumentException
      *     If the title is null.
      */
-    public void setTitle(String title)
-    {
-        if (title == null)
-            throw new IllegalArgumentException("Title cannot be null!");
-
-        this.title = title;
+    public void setTitle(String title) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the width property of this window settings container.
-     * 
+     *
      * @return The widith.
      */
-    public int getWidth()
-    {
-        return width;
+    public int getWidth() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the width property of this window settings container.
      * <p>
      * The default value is 800.
-     * 
+     *
      * @param width
      *     - The new width.
      * @throws IllegalArgumentException
      *     If the width is less than 1 pixel.
      */
-    public void setWidth(int width)
-    {
-        if (width < 1)
-            throw new IllegalArgumentException("Width must be at least 1 pixel!");
-
-        this.width = width;
+    public void setWidth(int width) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the height property of this window settings container.
-     * 
+     *
      * @return The height.
      */
-    public int getHeight()
-    {
-        return height;
+    public int getHeight() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the height property of this window settings container.
      * <p>
      * The default value is 600.
-     * 
+     *
      * @param height
      *     - The new height.
      * @throws IllegalArgumentException
      *     If the height is less than 1 pixel.
      */
-    public void setHeight(int height)
-    {
-        if (height < 1)
-            throw new IllegalArgumentException("Height must be at least 1 pixel!");
-
-        this.height = height;
+    public void setHeight(int height) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the fullscreen property of this window settings container.
-     * 
+     *
      * @return Whether or not the window is fullscreen.
      */
-    public boolean isFullscreen()
-    {
-        return fullscreen;
+    public boolean isFullscreen() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the fullscreen property of this window settings container.
      * <p>
      * The default value is false.
-     * 
+     *
      * @param fullscreen
      *     - Whether or not the window is fullscreen.
      */
-    public void setFullscreen(boolean fullscreen)
-    {
-        this.fullscreen = fullscreen;
+    public void setFullscreen(boolean fullscreen) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the vSync property of this window settings container.
-     * 
+     *
      * @return Whether or not the window has vSync enabled.
      */
-    public boolean isVsync()
-    {
-        return vsync;
+    public boolean isVsync() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the vSync property of this window settings container.
      * <p>
      * The default value is false.
-     * 
+     *
      * @param vsync
      *     - Whether or not the window has vSync enabled.
      */
-    public void setVsync(boolean vsync)
-    {
-        this.vsync = vsync;
+    public void setVsync(boolean vsync) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the samples-per-pixel property of this window settings container.
-     * 
+     *
      * @return The number of samples to use per pixel when rendering.
      */
-    public int getSamples()
-    {
-        return samples;
+    public int getSamples() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the samples-per-pixel property of this window settings container.
      * <p>
      * The default value is 1.
-     * 
+     *
      * @param samples
      *     - The number of samples to use per pixel when rendering.
      * @throws IllegalArgumentException
      *     If the sample count is less than 1 or greater than 32.
      */
-    public void setSamples(int samples)
-    {
-        if (samples < 1)
-            throw new IllegalArgumentException("Sampling count must be at least 1!");
-
-        if (samples >= 32)
-            throw new IllegalArgumentException("Sampling count must be at most 32!");
-
-        this.samples = samples;
+    public void setSamples(int samples) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int hashCode()
-    {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + width;
-        result = prime * result + height;
-        result = prime * result + samples;
-        result = prime * result + title.hashCode();
-        result = prime * result + (vsync ? 1231 : 1237);
-        result = prime * result + (resizable ? 1231 : 1237);
-        result = prime * result + (fullscreen ? 1231 : 1237);
-        return result;
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean equals(Object obj)
-    {
-        if (this == obj)
-            return true;
-
-        if (obj == null)
-            return false;
-
-        if (getClass() != obj.getClass())
-            return false;
-
-        WindowSettings other = (WindowSettings) obj;
-        if (fullscreen != other.fullscreen)
-            return false;
-
-        if (height != other.height)
-            return false;
-
-        if (samples != other.samples)
-            return false;
-
-        if (!title.equals(other.title))
-            return false;
-
-        if (vsync != other.vsync)
-            return false;
-
-        if (width != other.width)
-            return false;
-
-        return resizable == other.resizable;
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the resizable property of this window settings container.
-     * 
+     *
      * @return Whether or not the window is resizable.
      */
-    public boolean isResizable()
-    {
-        return resizable;
+    public boolean isResizable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the resizable property of this window settings container.
      * <p>
      * The default value is false.
-     * 
+     *
      * @param resizable
      *     - Whether or not the window can be resized.
      */
-    public void setResizable(boolean resizable)
-    {
-        this.resizable = resizable;
+    public void setResizable(boolean resizable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the current aspect ratio of this window.
-     * 
+     *
      * @return The aspect ratio.
      */
-    public float getAspectRatio()
-    {
-        return (float) width / height;
+    public float getAspectRatio() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the properties of this window settings container to match that of
      * another window settings container object.
-     * 
+     *
      * @param settings
      *     - The object to copy the settings from.
      */
-    public void set(WindowSettings settings)
-    {
-        title = settings.title;
-        width = settings.width;
-        height = settings.height;
-        fullscreen = settings.fullscreen;
-        vsync = settings.vsync;
-        resizable = settings.resizable;
-        samples = settings.samples;
+    public void set(WindowSettings settings) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the width and the height of this window.
-     * 
+     *
      * @param width
      *     - The new width.
      * @param height
@@ -315,9 +244,7 @@ public class WindowSettings
      * @see WindowSettings#setWidth(int)
      * @see WindowSettings#setHeight(int)
      */
-    public void setSize(int width, int height)
-    {
-        setWidth(width);
-        setHeight(height);
+    public void setSize(int width, int height) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

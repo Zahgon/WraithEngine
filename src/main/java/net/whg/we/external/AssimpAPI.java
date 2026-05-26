@@ -15,175 +15,106 @@ import net.whg.we.resource.assimp.IAssimpScene;
 /**
  * An implementation of the Assimp loading API.
  */
-public class AssimpAPI implements IAssimp
-{
+public class AssimpAPI implements IAssimp {
+
     @Override
-    public IAssimpScene loadScene(File file)
-    {
-        AIPropertyStore settings = Assimp.aiCreatePropertyStore();
-        Assimp.aiSetImportPropertyInteger(settings, Assimp.AI_CONFIG_PP_SLM_VERTEX_LIMIT, 65535);
-
-        AIScene scene = Assimp.aiImportFile(file.toString(),
-                Assimp.aiProcess_Triangulate | Assimp.aiProcess_GenSmoothNormals | Assimp.aiProcess_FlipUVs
-                        | Assimp.aiProcess_CalcTangentSpace | Assimp.aiProcess_LimitBoneWeights
-                        | Assimp.aiProcess_SplitLargeMeshes | Assimp.aiProcess_OptimizeMeshes
-                        | Assimp.aiProcess_JoinIdenticalVertices);
-
-        Assimp.aiReleasePropertyStore(settings);
-
-        if (scene == null)
-            return null;
-
-        return new AssimpScene(scene);
+    public IAssimpScene loadScene(File file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Represents a scene which was loaded by assimp.
      */
-    public class AssimpScene implements IAssimpScene
-    {
+    public class AssimpScene implements IAssimpScene {
+
         private final AIScene scene;
+
         private boolean disposed;
 
-        private AssimpScene(AIScene scene)
-        {
+        private AssimpScene(AIScene scene) {
             this.scene = scene;
         }
 
         @Override
-        public int countMeshes()
-        {
-            return scene.mNumMeshes();
+        public int countMeshes() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void dispose()
-        {
-            if (isDisposed())
-                return;
-
-            disposed = true;
-            Assimp.aiReleaseImport(scene);
+        public void dispose() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public boolean isDisposed()
-        {
-            return disposed;
+        public boolean isDisposed() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public IAssimpMesh getMesh(int index)
-        {
-            return new AssimpMesh(AIMesh.create(scene.mMeshes()
-                                                     .get(index)));
+        public IAssimpMesh getMesh(int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     /**
      * Represents a mesh which was loaded by Assimp.
      */
-    public class AssimpMesh implements IAssimpMesh
-    {
+    public class AssimpMesh implements IAssimpMesh {
+
         private final AIMesh mesh;
 
-        private AssimpMesh(AIMesh mesh)
-        {
+        private AssimpMesh(AIMesh mesh) {
             this.mesh = mesh;
         }
 
         @Override
-        public int countBones()
-        {
-            return mesh.mNumBones();
+        public int countBones() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public int countVertices()
-        {
-            return mesh.mNumVertices();
+        public int countVertices() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public int countTriangles()
-        {
-            return mesh.mNumFaces();
+        public int countTriangles() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public int countUVLayers()
-        {
-            int uvCount = 0;
-            while (mesh.mTextureCoords(uvCount) != null)
-                uvCount++;
-
-            return uvCount;
+        public int countUVLayers() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void getVertexPosition(float[] data, int pos, int index)
-        {
-            AIVector3D vec = mesh.mVertices()
-                                 .get(index);
-
-            data[pos] = vec.x();
-            data[pos + 1] = vec.y();
-            data[pos + 2] = vec.z();
+        public void getVertexPosition(float[] data, int pos, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void getVertexNormal(float[] data, int pos, int index)
-        {
-            AIVector3D vec = mesh.mNormals()
-                                 .get(index);
-
-            data[pos] = vec.x();
-            data[pos + 1] = vec.y();
-            data[pos + 2] = vec.z();
+        public void getVertexNormal(float[] data, int pos, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void getVertexTangent(float[] data, int pos, int index)
-        {
-            AIVector3D vec = mesh.mTangents()
-                                 .get(index);
-
-            data[pos] = vec.x();
-            data[pos + 1] = vec.y();
-            data[pos + 2] = vec.z();
+        public void getVertexTangent(float[] data, int pos, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void getVertexBitangent(float[] data, int pos, int index)
-        {
-            AIVector3D vec = mesh.mBitangents()
-                                 .get(index);
-
-            data[pos] = vec.x();
-            data[pos + 1] = vec.y();
-            data[pos + 2] = vec.z();
+        public void getVertexBitangent(float[] data, int pos, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void getVertexUV(float[] data, int pos, int index, int uvLayer)
-        {
-            AIVector3D vec = mesh.mTextureCoords(uvLayer)
-                                 .get(index);
-
-            data[pos] = vec.x();
-            data[pos + 1] = vec.y();
+        public void getVertexUV(float[] data, int pos, int index, int uvLayer) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public void getTriangle(short[] data, int pos, int index)
-        {
-            AIFace face = mesh.mFaces()
-                              .get(index);
-
-            IntBuffer indices = face.mIndices();
-            data[pos] = (short) indices.get(0);
-            data[pos + 1] = (short) indices.get(1);
-            data[pos + 2] = (short) indices.get(2);
+        public void getTriangle(short[] data, int pos, int index) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -8,30 +8,27 @@ import net.whg.we.net.server.IServer;
  * Calls the server to handle all currently received packets since the previous
  * frame.
  */
-public class HandleServerPacketsAction implements ILoopAction
-{
+public class HandleServerPacketsAction implements ILoopAction {
+
     private final IServer server;
 
     /**
      * Creates a new action for the given server.
-     * 
+     *
      * @param server
      *     - The server to handle.
      */
-    public HandleServerPacketsAction(IServer server)
-    {
+    public HandleServerPacketsAction(IServer server) {
         this.server = server;
     }
 
     @Override
-    public void run()
-    {
-        server.handlePackets();
+    public void run() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int getPriority()
-    {
-        return PipelineConstants.PHYSICS_UPDATES - 1000;
+    public int getPriority() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

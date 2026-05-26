@@ -3,21 +3,21 @@ package net.whg.we.net;
 /**
  * Contains details for an option socket connection.
  */
-public class ConnectionData
-{
+public class ConnectionData {
+
     private final String ip;
+
     private final int port;
 
     /**
      * Creates a new connection data object.
-     * 
+     *
      * @param ip
      *     - The ip of the connected socket.
      * @param port
      *     - The port of the connected socket.
      */
-    public ConnectionData(String ip, int port)
-    {
+    public ConnectionData(String ip, int port) {
         this.ip = ip;
         this.port = port;
     }
@@ -25,16 +25,14 @@ public class ConnectionData
     /**
      * Gets the socket connection IP address.
      */
-    public String getIP()
-    {
-        return ip;
+    public String getIP() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the port of the connected socket.
      */
-    public int getPort()
-    {
-        return port;
+    public int getPort() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -5,17 +5,15 @@ import java.io.IOException;
 import net.whg.we.net.IPacketSender;
 import net.whg.we.net.packets.IPacketInitializer;
 
-public class HeartbeatPacketInitializer implements IPacketInitializer<HeartbeatPacket>
-{
+public class HeartbeatPacketInitializer implements IPacketInitializer<HeartbeatPacket> {
+
     @Override
-    public HeartbeatPacket loadPacket(DataInput input, IPacketSender sender) throws IOException
-    {
-        return new HeartbeatPacket(sender);
+    public HeartbeatPacket loadPacket(DataInput input, IPacketSender sender) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public long getPacketID()
-    {
-        return HeartbeatPacket.PACKET_ID;
+    public long getPacketID() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

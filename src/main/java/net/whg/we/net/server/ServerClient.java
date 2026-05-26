@@ -13,57 +13,54 @@ import net.whg.we.net.ISocket;
 /**
  * A basic implementation of the connection client interface.
  */
-public class ServerClient implements IConnectedClient
-{
+public class ServerClient implements IConnectedClient {
+
     private final ISocket socket;
+
     private final ConnectionData connection;
+
     private final IDataHandler dataHandler;
+
     private final DataInput dataInput;
+
     private final DataOutput dataOutput;
 
     /**
      * Creates a new server client wrapper.
-     * 
+     *
      * @param socket
      *     - The socket this client is wrapping.
      * @param dataHandler
      *     - The data handler for parsing byte data.
      * @throws IOException
      */
-    public ServerClient(ISocket socket, IDataHandler dataHandler) throws IOException
-    {
+    public ServerClient(ISocket socket, IDataHandler dataHandler) throws IOException {
         this.socket = socket;
         this.dataHandler = dataHandler;
-
         this.dataInput = new DataInputStream(socket.getInputStream());
         this.dataOutput = new DataOutputStream(socket.getOutputStream());
-
         var ip = socket.getIP();
         var port = socket.getPort();
         connection = new ConnectionData(ip, port);
     }
 
     @Override
-    public ConnectionData getConnection()
-    {
-        return connection;
+    public ConnectionData getConnection() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void kick() throws IOException
-    {
-        socket.close();
+    public void kick() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IPacket readPacket() throws IOException
-    {
-        return dataHandler.readPacket(dataInput, this);
+    public IPacket readPacket() throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void sendPacket(IPacket packet) throws IOException
-    {
-        dataHandler.writePacket(dataOutput, packet);
+    public void sendPacket(IPacket packet) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

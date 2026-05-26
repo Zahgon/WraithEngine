@@ -16,62 +16,40 @@ import net.whg.we.net.IServerSocket;
 /**
  * A standard implementation for a TCP, multithreaded server.
  */
-public class SimpleServer implements IServer
-{
+public class SimpleServer implements IServer {
+
     private static final Logger logger = LoggerFactory.getLogger(SimpleServer.class);
 
     private final List<IConnectedClient> connectedClients = Collections.synchronizedList(new ArrayList<>());
+
     private final BlockingQueue<IPacket> packets = new ArrayBlockingQueue<>(256);
 
     private IClientHandler clientHandler;
+
     private IDataHandler dataHandler;
+
     private IServerSocket socket;
 
     private volatile boolean activeServerThread;
 
     @Override
-    public void setClientHandler(IClientHandler handler)
-    {
-        if (isRunning())
-            throw new IllegalStateException("Server is running!");
-
-        clientHandler = handler;
+    public void setClientHandler(IClientHandler handler) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setDataHandler(IDataHandler handler)
-    {
-        if (isRunning())
-            throw new IllegalStateException("Server is running!");
-
-        dataHandler = handler;
+    public void setDataHandler(IDataHandler handler) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void start(IServerSocket socket, int port) throws IOException
-    {
-        if (isRunning())
-            throw new IllegalStateException("Server is already running!");
-
-        if (!socket.isClosed())
-            throw new IllegalArgumentException("Server socket already open!");
-
-        if (clientHandler == null)
-            throw new IllegalStateException("Client handler not defined!");
-
-        if (dataHandler == null)
-            throw new IllegalStateException("Data handler not defined!");
-
-        this.socket = socket;
-        startServerSocket(port);
+    public void start(IServerSocket socket, int port) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void startServerSocket(int port) throws IOException
-    {
+    private void startServerSocket(int port) throws IOException {
         socket.start(port);
-
         logger.info("Started server socket on port {}.", socket.getLocalPort());
-
         activeServerThread = true;
         var thread = new Thread(new ListenerThread());
         thread.setName("server-thread");
@@ -80,25 +58,14 @@ public class SimpleServer implements IServer
     }
 
     @Override
-    public void stop()
-    {
-        if (!isRunning())
-            return;
-
-        activeServerThread = false;
-        kickAllClients();
-        tryCloseSocket();
-        packets.clear();
+    public void stop() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void tryCloseSocket()
-    {
-        try
-        {
+    private void tryCloseSocket() {
+        try {
             socket.close();
-        }
-        catch (IOException e)
-        {
+        } catch (IOException e) {
             logger.error("Failed to close server socket!", e);
         }
     }
@@ -106,88 +73,41 @@ public class SimpleServer implements IServer
     /**
      * Kicks all clients currently connected.
      */
-    public void kickAllClients()
-    {
-        while (!connectedClients.isEmpty())
-        {
-            var client = connectedClients.get(0);
-
-            try
-            {
-                client.kick();
-            }
-            catch (IOException e)
-            {
-                var ip = client.getConnection()
-                               .getIP();
-
-                logger.error("Failed to kick client {}!", ip, e);
-            }
-        }
+    public void kickAllClients() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean isRunning()
-    {
-        return socket != null && !socket.isClosed();
+    public boolean isRunning() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public List<IConnectedClient> getConnectedClients()
-    {
-        return Collections.unmodifiableList(connectedClients);
+    public List<IConnectedClient> getConnectedClients() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void handlePackets()
-    {
-        if (!isRunning())
-            return;
-
-        int count = packets.size();
-        for (int i = 0; i < count; i++)
-        {
-            var packet = packets.poll();
-            packet.handle();
-        }
+    public void handlePackets() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * The thread in charge of listening for incoming client connections.
      */
-    private class ListenerThread implements Runnable
-    {
+    private class ListenerThread implements Runnable {
+
         @Override
-        public void run()
-        {
-            try
-            {
-                listenForClients();
-            }
-            catch (SocketException e)
-            {
-                logger.info("Closed server socket.");
-            }
-            catch (Exception e)
-            {
-                logger.error("Failed to accept client socket!", e);
-            }
-            finally
-            {
-                tryCloseSocket();
-            }
+        public void run() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        private void listenForClients() throws IOException
-        {
-            while (activeServerThread)
-            {
+        private void listenForClients() throws IOException {
+            while (activeServerThread) {
                 var s = socket.waitForClient();
                 var client = new ServerClient(s, dataHandler);
-
                 var ip = s.getIP();
                 logger.info("Client '{}' connected.", ip);
-
                 var thread = new Thread(new ClientThread(client));
                 thread.setName("client-" + ip);
                 thread.setDaemon(true);
@@ -199,49 +119,17 @@ public class SimpleServer implements IServer
     /**
      * The thread in charge of receiving incoming data from clients.
      */
-    private class ClientThread implements Runnable
-    {
+    private class ClientThread implements Runnable {
+
         private final IConnectedClient client;
 
-        public ClientThread(IConnectedClient client)
-        {
+        public ClientThread(IConnectedClient client) {
             this.client = client;
         }
 
         @Override
-        public void run()
-        {
-            connectedClients.add(client);
-
-            try
-            {
-                clientHandler.onClientConnected(client);
-
-                while (activeServerThread)
-                    packets.put(client.readPacket());
-            }
-            catch (SocketException e)
-            {
-                // Client disconnected
-            }
-            catch (Exception e)
-            {
-                logger.error("Failed to read incoming packet!", e);
-            }
-            finally
-            {
-                try
-                {
-                    client.kick();
-                }
-                catch (IOException e)
-                {
-                    logger.error("Failed to close server socket!", e);
-                }
-
-                clientHandler.onClientDisconnected(client);
-                connectedClients.remove(client);
-            }
+        public void run() {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

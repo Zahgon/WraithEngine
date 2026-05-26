@@ -11,90 +11,78 @@ import net.whg.we.main.PipelineConstants;
  * The renderer pipeline action is used to render elements within a scene. By
  * default, all behaviors which extend {@link RenderBehavior} are used.
  */
-public class RenderPipeline implements IPipelineAction
-{
+public class RenderPipeline implements IPipelineAction {
+
     private final List<RenderBehavior> renderedObjects = new ArrayList<>();
+
     private final List<RenderBehavior> renderedObjectsReadOnly = Collections.unmodifiableList(renderedObjects);
+
     private Camera camera;
 
     /**
      * Creates a new render pipeline action.
      */
-    public RenderPipeline()
-    {
+    public RenderPipeline() {
         this(null);
     }
 
     /**
      * Creates a new render pipeline action and initializes it with a camera.
-     * 
+     *
      * @param camera
      *     - The camera to attach to this render pipeline action.
      */
-    public RenderPipeline(Camera camera)
-    {
+    public RenderPipeline(Camera camera) {
         this.camera = camera;
     }
 
     @Override
-    public void run()
-    {
-        if (camera == null)
-            return;
-
-        for (RenderBehavior behavior : renderedObjects)
-            behavior.render(camera);
+    public void run() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void enableBehavior(AbstractBehavior behavior)
-    {
-        if (behavior instanceof RenderBehavior)
-            renderedObjects.add((RenderBehavior) behavior);
+    public void enableBehavior(AbstractBehavior behavior) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void disableBehavior(AbstractBehavior behavior)
-    {
-        renderedObjects.remove(behavior);
+    public void disableBehavior(AbstractBehavior behavior) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the camera to use when rendering the scene. If null, the scene is not
      * rendered.
-     * 
+     *
      * @param camera
      *     - The camera to use.
      */
-    public void setCamera(Camera camera)
-    {
-        this.camera = camera;
+    public void setCamera(Camera camera) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the camera used when rendering the scene.
-     * 
+     *
      * @return The camera being used.
      */
-    public Camera getCamera()
-    {
-        return camera;
+    public Camera getCamera() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets a read-only list of render behaviors currently maintained by this
      * action.
-     * 
+     *
      * @return A list of render behaviors.
      */
-    public List<RenderBehavior> renderBehaviors()
-    {
-        return renderedObjectsReadOnly;
+    public List<RenderBehavior> renderBehaviors() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int getPriority()
-    {
-        return PipelineConstants.RENDER_SOLIDS;
+    public int getPriority() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

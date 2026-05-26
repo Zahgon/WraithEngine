@@ -7,37 +7,32 @@ import net.whg.we.util.ILogger;
 /**
  * The implementation of the logger api.
  */
-public class LoggerAPI implements ILogger
-{
+public class LoggerAPI implements ILogger {
+
     private static final Logger logger = LoggerFactory.getLogger(LoggerAPI.class);
 
     @Override
-    public void trace(String msg)
-    {
-        logger.trace(msg);
+    public void trace(String msg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void debug(String msg)
-    {
-        logger.debug(msg);
+    public void debug(String msg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void info(String msg)
-    {
-        logger.info(msg);
+    public void info(String msg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void warn(String msg)
-    {
-        logger.warn(msg);
+    public void warn(String msg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void error(String msg)
-    {
-        logger.error(msg);
+    public void error(String msg) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

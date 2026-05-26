@@ -8,10 +8,12 @@ import java.util.Arrays;
  *
  * @author TheDudeFromCI
  */
-public class VertexData
-{
+public class VertexData {
+
     private float[] data;
+
     private short[] triangles;
+
     private ShaderAttributes attributes;
 
     /**
@@ -33,36 +35,24 @@ public class VertexData
      *     a valid data structure. (I.e too few verts, triangles out of bounds, no
      *     shader attributes, etc.)
      */
-    public VertexData(float[] data, short[] triangles, ShaderAttributes attributes)
-    {
+    public VertexData(float[] data, short[] triangles, ShaderAttributes attributes) {
         this.data = data;
         this.triangles = triangles;
         this.attributes = attributes;
-
         validate();
     }
 
-    private void validate()
-    {
+    private void validate() {
         if (triangles.length % 3 != 0)
             throw new IllegalArgumentException("Triangle array length must be a multiple of 3!");
-
         int vertSize = attributes.getVertexSize();
-
         if (vertSize == 0)
             throw new IllegalArgumentException("Shader attributes must contain at least one attribute!");
-
         if (data.length % vertSize != 0)
-            throw new IllegalArgumentException(
-                    "Data array length does not match vertex size and count! Expected: multiple of" + vertSize
-                            + ", Actual: " + data.length);
-
+            throw new IllegalArgumentException("Data array length does not match vertex size and count! Expected: multiple of" + vertSize + ", Actual: " + data.length);
         int vertCount = triangles.length;
-
-        for (short s : triangles)
-            if (s < 0 || s >= vertCount)
-                throw new IllegalArgumentException(
-                        "Triangles point to non-existant vertices! Index: " + s + ", Vertex Count: " + vertCount);
+        for (short s : triangles) if (s < 0 || s >= vertCount)
+            throw new IllegalArgumentException("Triangles point to non-existant vertices! Index: " + s + ", Vertex Count: " + vertCount);
     }
 
     /**
@@ -72,9 +62,8 @@ public class VertexData
      *
      * @return The array of vertices within this vertex data object.
      */
-    public float[] getDataArray()
-    {
-        return data;
+    public float[] getDataArray() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -83,9 +72,8 @@ public class VertexData
      *
      * @return The size of each vertex.
      */
-    public int getVertexSize()
-    {
-        return attributes.getVertexSize();
+    public int getVertexSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,9 +82,8 @@ public class VertexData
      * @return The size of each vertex in bytes.
      * @see VertexData#getVertexSize()
      */
-    public int getVertexByteSize()
-    {
-        return attributes.getVertexByteSize();
+    public int getVertexByteSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -108,9 +95,8 @@ public class VertexData
      * @return The array of all indices within this vertex data, used to construct
      *     triangles.
      */
-    public short[] getTriangles()
-    {
-        return triangles;
+    public short[] getTriangles() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,9 +104,8 @@ public class VertexData
      *
      * @return The number of triangles.
      */
-    public int getTriangleCount()
-    {
-        return triangles.length / 3;
+    public int getTriangleCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -128,43 +113,26 @@ public class VertexData
      *
      * @return The number of vertices.
      */
-    public int getVertexCount()
-    {
-        return data.length / getVertexSize();
+    public int getVertexCount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the shader attributes object. This should not be modified.
-     * 
+     *
      * @return The shader attributes object.
      */
-    public ShaderAttributes getAttributeSizes()
-    {
-        return attributes;
+    public ShaderAttributes getAttributeSizes() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int hashCode()
-    {
-        final int prime = 8597;
-
-        int value = 1;
-        value = value * prime + Arrays.hashCode(data);
-        value = value * prime + Arrays.hashCode(triangles);
-        value = value * prime + attributes.hashCode();
-        return value;
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean equals(Object obj)
-    {
-        if (obj == null)
-            return false;
-
-        if (getClass() != obj.getClass())
-            return false;
-
-        VertexData o = (VertexData) obj;
-        return Arrays.equals(data, o.data) && Arrays.equals(triangles, o.triangles) && attributes.equals(o.attributes);
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

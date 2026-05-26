@@ -12,90 +12,68 @@ import net.whg.we.rendering.Color;
  * This is the basic OpenGL implementation of the rendering engine. It uses
  * OpenGL 3.3, and renders on the main thread.
  */
-public class OpenGLRenderingEngine implements IRenderingEngine
-{
+public class OpenGLRenderingEngine implements IRenderingEngine {
+
     private final IOpenGL opengl;
+
     private final BindStates bindStates;
+
     private final IScreenClearHandler screenClearHandler;
+
     private boolean depthTesting = true;
+
     private CullingMode cullingMode = CullingMode.BACK_FACING;
+
     private boolean disposed;
 
-    public OpenGLRenderingEngine(IOpenGL opengl)
-    {
+    public OpenGLRenderingEngine(IOpenGL opengl) {
         this.opengl = opengl;
         bindStates = new BindStates(opengl);
         screenClearHandler = new GLScreenClear(opengl);
     }
 
     @Override
-    public void init()
-    {
-        opengl.init();
-        opengl.setCullingMode(cullingMode);
-        opengl.setDepthTesting(depthTesting);
-
-        screenClearHandler.setClearColor(new Color(0f, 0f, 0f));
-        screenClearHandler.setClearDepth(true);
+    public void init() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void dispose()
-    {
-        if (isDisposed())
-            return;
-
-        disposed = true;
-        opengl.dispose();
+    public void dispose() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean isDisposed()
-    {
-        return disposed;
+    public boolean isDisposed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IScreenClearHandler getScreenClearHandler()
-    {
-        return screenClearHandler;
+    public IScreenClearHandler getScreenClearHandler() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IMesh createMesh()
-    {
-        return new GLMesh(bindStates, opengl);
+    public IMesh createMesh() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public IShader createShader()
-    {
-        return new GLShader(bindStates, opengl);
+    public IShader createShader() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setDepthTesting(boolean depthTesting)
-    {
-        if (this.depthTesting == depthTesting)
-            return;
-
-        this.depthTesting = depthTesting;
-        opengl.setDepthTesting(depthTesting);
+    public void setDepthTesting(boolean depthTesting) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void setCullingMode(CullingMode cullingMode)
-    {
-        if (this.cullingMode == cullingMode)
-            return;
-
-        this.cullingMode = cullingMode;
-        opengl.setCullingMode(cullingMode);
+    public void setCullingMode(CullingMode cullingMode) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ITexture createTexture()
-    {
-        return new GLTexture(opengl, bindStates);
+    public ITexture createTexture() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

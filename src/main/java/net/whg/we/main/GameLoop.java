@@ -9,8 +9,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * loop being per-frame actions such as updating physics, handling player input,
  * and rendering the screen until the game loop is stopped.
  */
-public class GameLoop
-{
+public class GameLoop {
+
     private final List<ILoopAction> loopActions = new CopyOnWriteArrayList<>();
 
     private final List<ILoopAction> loopActionsReadOnly = Collections.unmodifiableList(loopActions);
@@ -28,20 +28,12 @@ public class GameLoop
      * <p>
      * If this game loop is currently running, modifying game loop actions applies
      * on the next frame.
-     * 
+     *
      * @param loopAction
      *     - The action to add.
      */
-    public void addAction(ILoopAction loopAction)
-    {
-        if (loopAction == null)
-            return;
-
-        if (loopActions.contains(loopAction))
-            return;
-
-        loopActions.add(loopAction);
-        loopActions.sort((a, b) -> a.getPriority() - b.getPriority());
+    public void addAction(ILoopAction loopAction) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,48 +42,36 @@ public class GameLoop
      * <p>
      * If this game loop is currently running, modifying game loop actions applies
      * on the next frame.
-     * 
+     *
      * @param loopAction
      *     - The loop action to remove.
      */
-    public void removeAction(ILoopAction loopAction)
-    {
-        if (loopAction == null)
-            return;
-
-        loopActions.remove(loopAction);
+    public void removeAction(ILoopAction loopAction) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Runs this game loop. This will start a loop which will run repeatedly until
      * the {@link #stop()} method is called.
      */
-    public void loop()
-    {
-        running = true;
-        while (running)
-        {
-            for (ILoopAction action : loopActions)
-                action.run();
-        }
+    public void loop() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * When this is called, the game loop will stop after the current frame. This
      * method does nothing if the game loop is not running.
      */
-    public void stop()
-    {
-        running = false;
+    public void stop() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets a read-only list of loop actions within this game loop.
-     * 
+     *
      * @return A list of loop actions.
      */
-    public List<ILoopAction> loopActions()
-    {
-        return loopActionsReadOnly;
+    public List<ILoopAction> loopActions() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

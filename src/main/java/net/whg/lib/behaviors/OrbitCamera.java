@@ -18,42 +18,39 @@ import net.whg.we.window.Input;
  * This type of camera is useful when it comes to actions such as displaying a
  * rendered model.
  */
-public class OrbitCamera extends AbstractBehavior implements IUpdatable
-{
+public class OrbitCamera extends AbstractBehavior implements IUpdatable {
+
     private Camera camera;
+
     private Input input;
+
     private float distance = 10f;
+
     private float sensitivity = 0.01f;
+
     private float yaw = 0f;
+
     private float pitch = 0f;
+
     private Vector3f offset = new Vector3f();
 
     /**
      * Creates a new new orbit camera.
-     * 
+     *
      * @param camera
      *     - The camera to move.
      * @param input
      *     - The input handler which controls the camera.
      */
-    public OrbitCamera(Camera camera, Input input)
-    {
+    public OrbitCamera(Camera camera, Input input) {
         this.camera = camera;
         this.input = input;
-
         updatePosition();
     }
 
     @Override
-    public void update(Timer timer)
-    {
-        if (!input.isMouseButtonDown(0))
-            return;
-
-        yaw -= input.getMouseDeltaX() * sensitivity;
-        pitch -= input.getMouseDeltaY() * sensitivity;
-
-        updatePosition();
+    public void update(Timer timer) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,88 +58,66 @@ public class OrbitCamera extends AbstractBehavior implements IUpdatable
      * method will also clamp the yaw and pitch into the acceptable range if
      * required.
      */
-    public void updatePosition()
-    {
-        yaw %= Math.PI * 2;
-        pitch = (float) Math.max(-Math.PI / 2f, Math.min(Math.PI / 2f, pitch));
-
-        Quaternionf rot = camera.getTransform()
-                                .getRotation();
-
-        rot.identity()
-           .rotateLocalX(pitch)
-           .rotateLocalY(yaw);
-
-        camera.getTransform()
-              .getPosition()
-              .set(0f, 0f, distance)
-              .rotate(rot)
-              .add(offset);
+    public void updatePosition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the distance this camera will hover away from the origin point.
-     * 
+     *
      * @return The distance.
      */
-    public float getDistance()
-    {
-        return distance;
+    public float getDistance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the distance this camera should hover from the origin point.
-     * 
+     *
      * @param distance
      *     - The new distance.
      */
-    public void setDistance(float distance)
-    {
-        this.distance = distance;
-        updatePosition();
+    public void setDistance(float distance) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the current mouse sensitivity in radians per mouse delta pixel.
-     * 
+     *
      * @return The mouse sensitivity.
      */
-    public float getSensitivity()
-    {
-        return sensitivity;
+    public float getSensitivity() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Sets the mouse sensitivity in radians per mouse delta pixel.
-     * 
+     *
      * @param sensitivity
      *     - The new mouse sensitivity.
      */
-    public void setSensitivity(float sensitivity)
-    {
-        this.sensitivity = sensitivity;
+    public void setSensitivity(float sensitivity) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the current yaw of the camera. This is the rotation of the camera around
      * the object around the y axis.
-     * 
+     *
      * @return The yaw in radians.
      */
-    public float getYaw()
-    {
-        return yaw;
+    public float getYaw() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the current pitch of the camera. This is the rotation of the camera
      * around the object around the x axis.
-     * 
+     *
      * @return The pitch in radians.
      */
-    public float getPitch()
-    {
-        return pitch;
+    public float getPitch() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,38 +125,32 @@ public class OrbitCamera extends AbstractBehavior implements IUpdatable
      * should orbit around a location other than the origin. Note, updating this
      * value will not automatically apply the new offset. Call
      * {@link #updatePosition()} after modifying this value to apply changes.
-     * 
+     *
      * @return The offset vector.
      */
-    public Vector3f getOffset()
-    {
-        return offset;
+    public Vector3f getOffset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Assigns a new rotation value for where the camera should be located in its
      * orbit. This method will update the camera instantly.
-     * 
+     *
      * @param yaw
      *     - The new yaw value in radians.
      * @param pitch
      *     - The new pitch value in radians.
      */
-    public void setRotation(float yaw, float pitch)
-    {
-        this.yaw = yaw;
-        this.pitch = pitch;
-
-        updatePosition();
+    public void setRotation(float yaw, float pitch) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the camera this orbit is operating on.
-     * 
+     *
      * @return The camera.
      */
-    public Camera getCamera()
-    {
-        return camera;
+    public Camera getCamera() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

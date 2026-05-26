@@ -9,12 +9,14 @@ import org.joml.Vector3f;
  * simple transformations, (position, rotation, and scale) to be used and
  * calculated as needed into a transformation matrix.
  */
-public class Transform3D
-{
+public class Transform3D {
+
     private Transform3D parent;
 
     private Vector3f position = new Vector3f();
+
     private Quaternionf rotation = new Quaternionf();
+
     private Vector3f size = new Vector3f(1f, 1f, 1f);
 
     private Matrix4f matrixBuffer = new Matrix4f();
@@ -24,9 +26,8 @@ public class Transform3D
      *
      * @return The position vector for this transform.
      */
-    public Vector3f getPosition()
-    {
-        return position;
+    public Vector3f getPosition() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -35,9 +36,8 @@ public class Transform3D
      * @param position
      *     - The position vector to copy the values from.
      */
-    public void setPosition(Vector3f position)
-    {
-        this.position.set(position);
+    public void setPosition(Vector3f position) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,9 +50,8 @@ public class Transform3D
      * @param z
      *     - The z position.
      */
-    public void setPosition(float x, float y, float z)
-    {
-        position.set(x, y, z);
+    public void setPosition(float x, float y, float z) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,9 +59,8 @@ public class Transform3D
      *
      * @return The size vector for this transform.
      */
-    public Vector3f getSize()
-    {
-        return size;
+    public Vector3f getSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -71,9 +69,8 @@ public class Transform3D
      * @param size
      *     - The size vector to copt the values from.
      */
-    public void setSize(Vector3f size)
-    {
-        this.size.set(size);
+    public void setSize(Vector3f size) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,9 +79,8 @@ public class Transform3D
      * @param size
      *     - The uniform scaling value.
      */
-    public void setSize(float size)
-    {
-        this.size.set(size, size, size);
+    public void setSize(float size) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -97,9 +93,8 @@ public class Transform3D
      * @param z
      *     - The z scale.
      */
-    public void setSize(float x, float y, float z)
-    {
-        size.set(x, y, z);
+    public void setSize(float x, float y, float z) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,9 +102,8 @@ public class Transform3D
      *
      * @return The rotation of this transform.
      */
-    public Quaternionf getRotation()
-    {
-        return rotation;
+    public Quaternionf getRotation() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -118,9 +112,8 @@ public class Transform3D
      * @param rot
      *     - The quaternion to copy the rotation from.
      */
-    public void setRotation(Quaternionf rot)
-    {
-        rotation.set(rot);
+    public void setRotation(Quaternionf rot) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,12 +123,8 @@ public class Transform3D
      * @param out
      *     - The matrix to store the output into.
      */
-    public void getLocalMatrix(Matrix4f out)
-    {
-        out.identity();
-        out.translate(position);
-        out.rotate(rotation);
-        out.scale(size);
+    public void getLocalMatrix(Matrix4f out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,62 +139,40 @@ public class Transform3D
      * @param out
      *     - The matrix to store the output into.
      */
-    public void getFullMatrix(Matrix4f out)
-    {
-        if (parent == null)
-        {
-            getLocalMatrix(out);
-            return;
-        }
-
-        parent.getFullMatrix(matrixBuffer);
-        out.set(matrixBuffer);
-
-        getLocalMatrix(matrixBuffer);
-        out.mul(matrixBuffer);
+    public void getFullMatrix(Matrix4f out) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int hashCode()
-    {
-        return position.hashCode() ^ rotation.hashCode() ^ size.hashCode();
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public boolean equals(Object obj)
-    {
-        if (obj == null)
-            return false;
-
-        if (getClass() != obj.getClass())
-            return false;
-
-        Transform3D o = (Transform3D) obj;
-        return position.equals(o.position) && rotation.equals(o.rotation) && size.equals(o.size);
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Gets the parent transformation for this object. When calculating the
      * transformation matrix, this object's transformation is influenced by the
      * parent's transformation.
-     * 
+     *
      * @return The parent transformation object, or null if this transformation has
      *     no parent.
      */
-    public Transform3D getParent()
-    {
-        return parent;
+    public Transform3D getParent() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Assigned a new parent transformation for this object.
-     * 
+     *
      * @param parent
      *     - The new parent transformation object, or null to remove this
      *     transformation's parent.
      */
-    public void setParent(Transform3D parent)
-    {
-        this.parent = parent;
+    public void setParent(Transform3D parent) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

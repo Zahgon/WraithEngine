@@ -7,30 +7,27 @@ import net.whg.we.window.IWindow;
  * the render buffer, which needs to be done at the end of every frame in order
  * to render the game to the screen.
  */
-public class PollEventsPipeline implements ILoopAction
-{
+public class PollEventsPipeline implements ILoopAction {
+
     private final IWindow window;
 
     /**
      * Creates a new poll-events action.
-     * 
+     *
      * @param window
      *     - The window to poll the events for each frame.
      */
-    public PollEventsPipeline(IWindow window)
-    {
+    public PollEventsPipeline(IWindow window) {
         this.window = window;
     }
 
     @Override
-    public void run()
-    {
-        window.pollEvents();
+    public void run() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public int getPriority()
-    {
-        return PipelineConstants.POLL_WINDOW_EVENTS;
+    public int getPriority() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -5,8 +5,8 @@ package net.whg.we.main;
  * actions are attached to a game loop, and are called, in sequence, each frame
  * until the game loop is stopped.
  */
-public interface ILoopAction
-{
+public interface ILoopAction {
+
     /**
      * Runs this loop action. This is called once per frame.
      */
@@ -19,11 +19,10 @@ public interface ILoopAction
      * called after actions with a lower priority level.
      * <p>
      * The default priority level of an action is 0.
-     * 
+     *
      * @return The priority level of this action.
      */
-    default int getPriority()
-    {
-        return 0;
+    default int getPriority() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
